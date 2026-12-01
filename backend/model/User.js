@@ -35,7 +35,7 @@ const userSchema = new mongoose.Schema(
 
         accountStatus: {
             type: String,
-            enum: ["active", "suspended"],
+            enum: ["active", "pending", "suspended"],
             default: "active"
         }
     },
