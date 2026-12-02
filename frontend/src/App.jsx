@@ -6,6 +6,7 @@ import Tenant from "./pages/Tenant";
 import NotFound from "./pages/404";
 import Report from "./pages/Report";
 import Settings from "./pages/Settings";
+import Auth from "./pages/Auth";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path='/tenants' element={<Tenant/>} />
         <Route path='/reports' element={<Report/>} />
         <Route path='/settings' element={<Settings/>} />
+        <Route path='/auth' element={<Auth/>} />
 
 
         <Route path='*' element={<NotFound/>} />
