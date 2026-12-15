@@ -26,7 +26,7 @@ const register = async (req, res) => {
         }
 
         // 4. Check existing email
-        const existingUser = await User.findOne({ email: email.trim().toLowerCase() });
+        const existingUser = await User.findOne({ email: email.trim().toLowerCase()});
 
         if (existingUser) {
             return responseData(res, "error", 409, "Email is already registered", [], "");

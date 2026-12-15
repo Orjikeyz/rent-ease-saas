@@ -38,8 +38,10 @@ app.use(
 
 // Routes
 const authRoutes = require("./router/authRoutes");
+const userRoutes = require("./router/userRoutes");
 
 app.use("/api/auth", authRoutes);
+app.use("/api/user", userRoutes);
 
 // Start server
 const PORT = process.env.PORT || 3000;

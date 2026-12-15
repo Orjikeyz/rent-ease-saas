@@ -1,16 +1,83 @@
 
 import React, { useState } from 'react'
 import '../assets/auth.css'
+import AlertPopUp from '../components/AlertPopUp'
 
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true)
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
-  const handleSubmit = e => {
-    e.preventDefault()
-    console.log('Form submitted')
+  const [fullName, setFullName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const API_URL = import.meta.env.VITE_BACKEND_API_URL;
+
+  // Alert Pop Up 
+  const [notification, setNotification] = useState({ show: false, message: '', type: ''})
+  const showNotification = (message, type) => {
+    setNotification({ show: true, message: message, type: type })
   }
+
+const handleSubmit = async e => {
+  e.preventDefault()
+
+  if (isLoading) return
+
+  if (!isLogin && password !== confirmPassword) {
+    alert('Passwords do not match')
+    return
+  }
+
+  setIsLoading(true)
+
+  try {
+    const url = isLogin
+      ? `${API_URL}/api/auth/login`
+      : `${API_URL}/api/auth/register`
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(
+        isLogin
+          ? {
+              email: email,
+              password: password
+            }
+          : {
+              name: fullName,
+              email: email,
+              password: password
+            }
+      )
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      setIsLoading(false)
+      showNotification(data.message, 'error')
+
+      if (data.message === "Too many requests. Try again later.") return
+    }
+
+    showNotification(data.message, 'success')    
+    setTimeout(() => {
+      window.location.href = "./"
+    }, 3000);
+
+    console.log(data)
+  } catch (error) {
+    setIsLoading(false)
+    showNotification(data.message || "Something went wrong. Check your server.", 'error')
+    return
+  }
+}
 
   const switchMode = () => {
     setIsLogin(!isLogin)
@@ -19,6 +86,8 @@ export default function Auth() {
   }
 
   return (
+    <>
+    <AlertPopUp notification={notification} setNotification={setNotification}/>
     <div className='auth-page'>
 
       {/* Brand / Visual Section */}
@@ -41,19 +110,11 @@ export default function Auth() {
               A BETTER WAY TO MANAGE
             </span>
 
-            <h1>
-              Your properties.
-              <br />
-              Your people.
-              <br />
+            <h1>Your properties.<br />Your people. <br />
               <span>Your peace of mind.</span>
             </h1>
 
-            <p>
-              Everything you need to manage properties,
-              connect with tenants and stay ahead of
-              your everyday operations.
-            </p>
+            <p> Everything you need to manage properties, connect with tenants and stay ahead of your everyday operations.</p>
           </div>
 
           {/* Decorative Dashboard Preview */}
@@ -149,13 +210,7 @@ export default function Auth() {
 
                 <div className='input-shell'>
                   <span className='input-icon'>♙</span>
-                  <input
-                    id='fullName'
-                    type='text'
-                    placeholder='Enter your full name'
-                    autoComplete='name'
-                    required
-                  />
+                  <input id='fullName' type='text' placeholder='Enter your full name' onChange={(e)=> setFullName(e.target.value)} autoComplete='name' required />
                 </div>
               </div>
             )}
@@ -165,13 +220,7 @@ export default function Auth() {
 
               <div className='input-shell'>
                 <span className='input-icon'>✉</span>
-                <input
-                  id='email'
-                  type='email'
-                  placeholder='name@example.com'
-                  autoComplete='email'
-                  required
-                />
+                <input id='email' type='email' placeholder='name@example.com' onChange={(e)=> setEmail(e.target.value)} autoComplete='email' required/>
               </div>
             </div>
 
@@ -180,32 +229,16 @@ export default function Auth() {
                 <label htmlFor='password'>Password</label>
 
                 {isLogin && (
-                  <a href='/forgot-password'>
-                    Forgot password?
-                  </a>
+                  <a href='/forgot-password'> Forgot password?</a>
                 )}
               </div>
 
               <div className='input-shell'>
                 <span className='input-icon'>♧</span>
 
-                <input
-                  id='password'
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder='Enter your password'
-                  autoComplete={isLogin ? 'current-password' : 'new-password'}
-                  required
-                  minLength={6}
-                />
+                <input id='password' type={showPassword ? 'text' : 'password'} onChange={(e)=> setPassword(e.target.value)} placeholder='Enter your password' autoComplete={isLogin ? 'current-password' : 'new-password'} required minLength={6}/>
 
-                <button
-                  type='button'
-                  className='password-toggle'
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? 'Hide' : 'Show'}
-                </button>
+                <button type='button' className='password-toggle' onClick={() => setShowPassword(!showPassword)}  aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? 'Hide' : 'Show'}</button>
               </div>
             </div>
 
@@ -216,23 +249,9 @@ export default function Auth() {
                 <div className='input-shell'>
                   <span className='input-icon'>♧</span>
 
-                  <input
-                    id='confirmPassword'
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    placeholder='Re-enter your password'
-                    autoComplete='new-password'
-                    required
-                    minLength={6}
-                  />
+                  <input id='confirmPassword' type={showConfirmPassword ? 'text' : 'password'} onChange={(e)=> setConfirmPassword(e.target.value)} placeholder='Re-enter your password' autoComplete='new-password' required minLength={6} />
 
-                  <button
-                    type='button'
-                    className='password-toggle'
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                  >
-                    {showConfirmPassword ? 'Hide' : 'Show'}
-                  </button>
+                  <button type='button' className='password-toggle' onClick={() => setShowConfirmPassword(!showConfirmPassword)} aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}>{showConfirmPassword ? 'Hide' : 'Show'}</button>
                 </div>
               </div>
             )}
@@ -244,7 +263,9 @@ export default function Auth() {
               </label>
             )}
 
-            <button type='submit' className='auth-submit'>
+          
+
+            <button type='submit' className={isLoading ? 'auth-submit loading': "auth-submit"}>
               <span>
                 {isLogin ? 'Sign in to your account' : 'Create your account'}
               </span>
@@ -254,11 +275,7 @@ export default function Auth() {
           </form>
 
           <div className='auth-switch'>
-            <span>
-              {isLogin
-                ? "New to Rent Ease?"
-                : 'Already have an account?'}
-            </span>
+            <span>{isLogin ? "New to Rent Ease?" : 'Already have an account?'}</span>
 
             <button type='button' onClick={switchMode}>
               {isLogin ? 'Create an account' : 'Sign in instead'}
@@ -278,5 +295,6 @@ export default function Auth() {
       </section>
 
     </div>
+    </>
   )
 }

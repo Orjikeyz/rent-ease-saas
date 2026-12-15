@@ -28,6 +28,9 @@
     color: var(--primary-color);
 }
 
+.loading {
+    background-color: #183b35ab !important;
+}
 /* =========================
    BRAND / VISUAL SECTION
 ========================= */
