@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../assets/style.css";
 import "../assets/nav.css";
 import SidePanel from "./SidePanel";
+import useFetch from "../hooks/useFetch";
+import AlertPopUp from '../components/AlertPopUp'
+
 const NavBar = () => {
     const [panelOpen, setPanelOpen] = useState(false)
 
@@ -12,8 +15,18 @@ const NavBar = () => {
         setPanelOpen(!panelOpen)
     }
 
+      // Alert Pop Up 
+      const [notification, setNotification] = useState({ show: false, message: '', type: ''})
+      const showNotification = (message, type) => {
+        setNotification({ show: true, message: message, type: type })
+      }
+
+    const API_URL = import.meta.env.VITE_BACKEND_API_URL
+    const { api_data, setApi_data, loading, error } = useFetch(`${API_URL}/api/user`);
+
     return (
         <>
+            <AlertPopUp notification={notification} setNotification={setNotification}/>
             <SidePanel openSidePanel={openSidePanel} sidePanel={sidePanel} />
             <div className={`modal-overview ${modalOverviewStatus}`} onClick={openSidePanel}></div>
             <div className="fixed-width">

@@ -1,7 +1,8 @@
 const express = require('express')
 
 const user = (req, res) => {
-    res.send("hellow")
+
+    res.json({hello: "43434"})
 }
 module.exports = {
     user

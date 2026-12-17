@@ -104,6 +104,8 @@ const login = async (req, res) => {
                 return responseData(res, "error", 500, "Unable to create login session", [], "");
             }
 
+            req.session.cookie.maxAge = 30 * 60 * 1000;
+
             // Store user in session
             req.session.user = {
                 user_id: user.user_id.toString(),
@@ -121,13 +123,14 @@ const login = async (req, res) => {
                 }
 
                 const result = { 
-                    user_id: user.user_id, 
+                    user_id: user.user_id.toString(), 
                     name: user.name, 
                     email: user.email, 
                     phone: user.phone, 
                     accountStatus: user.accountStatus 
                 };
 
+                console.log(result)
                 return responseData(res, "success", 200, "Login successful", result, "");
             });
         });

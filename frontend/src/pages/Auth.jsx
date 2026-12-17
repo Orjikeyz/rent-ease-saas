@@ -34,12 +34,11 @@ const handleSubmit = async e => {
   setIsLoading(true)
 
   try {
-    const url = isLogin
-      ? `${API_URL}/api/auth/login`
-      : `${API_URL}/api/auth/register`
+    const url = isLogin ? `${API_URL}/api/auth/login` : `${API_URL}/api/auth/register`
 
     const response = await fetch(url, {
       method: 'POST',
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json'
       },

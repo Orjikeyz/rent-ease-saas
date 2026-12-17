@@ -40,6 +40,10 @@ const SidePanel = ({openSidePanel, sidePanel}) => {
                     <NavLink to="/reports">
                         <li><i className="fa-regular fa-file"></i> <p>Report</p></li>
                     </NavLink>
+
+                    <NavLink to="/logout">
+                        <li><i className="fa fa-power-off"></i> <p>Logout</p></li>
+                    </NavLink>
                 </ul>
 
                 <div className="side-panel-footer">
