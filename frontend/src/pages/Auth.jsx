@@ -58,7 +58,7 @@ const handleSubmit = async e => {
 
     const data = await response.json()
 
-    if (!response.ok) {
+    if (!response.ok || data.status === "error") {
       setIsLoading(false)
       showNotification(data.message, 'error')
 
