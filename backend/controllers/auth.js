@@ -6,10 +6,10 @@ const responseData = require("../middlewares/response");
 
 const register = async (req, res) => {
     try {
-        const { name, email, password, phone } = req.body;
+        const { name, email, password } = req.body;
 
         // 1. Validate input
-        if ( typeof name !== "string" || typeof email !== "string" || typeof password !== "string" || typeof phone !== "string" || !name.trim() || !email.trim() || !password || !phone.trim()) {
+        if ( typeof name !== "string" || typeof email !== "string" || typeof password !== "string"  || !name.trim() || !email.trim() || !password ) {
             return responseData(res, "error", 400, "All fields are required", [], "");
         }
 
@@ -40,7 +40,6 @@ const register = async (req, res) => {
             name: name.trim(),
             email: email.trim().toLowerCase(),
             password: hashedPassword,
-            phone: phone.trim(),
             accountStatus: "active"
         });
 
@@ -49,7 +48,6 @@ const register = async (req, res) => {
             user_id: user.user_id,
             name: user.name,
             email: user.email,
-            phone: user.phone,
             accountStatus: user.accountStatus
         };
 
@@ -78,7 +76,7 @@ const login = async (req, res) => {
         email = email.trim().toLowerCase();
 
         // Find user
-        const user = await User.findOne({ email }).select("_id user_id email name phone password accountStatus");
+        const user = await User.findOne({ email }).select("_id user_id email name password accountStatus");
 
 
         if (!user) {
@@ -111,7 +109,6 @@ const login = async (req, res) => {
                 user_id: user.user_id.toString(),
                 name: user.name,
                 email: user.email,
-                phone: user.phone,
                 accountStatus: user.accountStatus
             };
 
@@ -126,7 +123,6 @@ const login = async (req, res) => {
                     user_id: user.user_id.toString(), 
                     name: user.name, 
                     email: user.email, 
-                    phone: user.phone, 
                     accountStatus: user.accountStatus 
                 };
 
