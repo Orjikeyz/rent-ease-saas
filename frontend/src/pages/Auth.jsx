@@ -68,7 +68,7 @@ const handleSubmit = async e => {
 
     showNotification(data.message, 'success')    
     setTimeout(() => {
-      // window.location.href = "./"
+      window.location.href = "./"
     }, 3000);
 
     console.log(data)
