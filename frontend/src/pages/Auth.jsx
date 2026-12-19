@@ -23,7 +23,7 @@ export default function Auth() {
 
 const handleSubmit = async e => {
   e.preventDefault()
-
+ 
   if (isLoading) return
 
   if (!isLogin && password !== confirmPassword) {
