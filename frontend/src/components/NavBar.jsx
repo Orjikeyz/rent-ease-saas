@@ -24,6 +24,16 @@ const NavBar = () => {
     const API_URL = import.meta.env.VITE_BACKEND_API_URL
     const { api_data, setApi_data, loading, error } = useFetch(`${API_URL}/api/user`);
 
+    useEffect(() => {
+        if (!loading && api_data) {
+            if (api_data.message === "Unauthorized. Please login first.") {
+                window.location.href = "./auth"
+            }
+
+            console.log(api_data)
+        }
+    }, [api_data, loading]);
+
     return (
         <>
             <AlertPopUp notification={notification} setNotification={setNotification}/>

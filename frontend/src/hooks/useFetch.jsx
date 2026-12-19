@@ -24,8 +24,9 @@ const useFetch = (url) => {
 
         const data = await response.json()
 
-        if (!response.ok) {
-          throw new Error(data.message || "Failed to fetch data")
+        if (!response.ok || data.status === "error") {
+            setApi_data(data)
+            setLoading(false)
         }
 
         setApi_data(data)
