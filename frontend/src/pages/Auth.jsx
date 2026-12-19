@@ -63,6 +63,7 @@ const handleSubmit = async e => {
       showNotification(data.message, 'error')
 
       if (data.message === "Too many requests. Try again later.") return
+      return 
     }
 
     showNotification(data.message, 'success')    
